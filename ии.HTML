@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ-помощник</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ИИ-помощник</h1>
+        <textarea id="userInput" placeholder="Введите ваш вопрос или текст..."></textarea>
+        <button onclick="sendMessage()">Отправить</button>
+        <div id="loader" style="display:none;">
+            <p>Загрузка...</p>
+        </div>
+        <h2>Ответ ИИ:</h2>
+        <div id="response"></div>
+        <div id="error" style="color:red;"></div>
+    </div>
+
+    <script>
+        // Словарь ответов
+        const responses = {
+            'привет': 'Привет! Как я могу помочь тебе сегодня?',
+            'как дела': 'У меня всё отлично, спасибо! А у тебя?',
+            'помощь': 'Я здесь, чтобы помочь! Просто задай свой вопрос.',
+            'пока': 'До свидания! Буду рад помочь, если возникнут вопросы.',
+            'что делаешь': 'Я работаю над тем, чтобы быть полезным! А ты?',
+            'п': 'извини но я незнаю что такое п и как это обазначяет может вы имели виду слово привет?',
+            'напиши код': 'привет конешно для ля создание код напиши на коком языке тыбы хотел или хотела код например C# или C++',
+            
+            'сшарп': ' значит C#? ладно вот:💀 увы я пытался вмистить его сюда но не получилось😢',
+            'а ты бот?!':
+            'да я бот но я не настоящий человек и можно мы пообсуждаем о другом',
+            
+            'да':
+            'пиз...',
+            
+            'сосал?':
+            'я нет а ты походу да рас такие вопросы задоёш!'
+        };
+
+        async function sendMessage() {
+            // Показываем лоадер
+            document.getElementById('loader').style.display = 'block';
+            document.getElementById('response').innerText = '';
+            document.getElementById('error').innerText = '';
+
+            try {
+                const input = document.getElementById('userInput').value;
+
+                if (!input.trim()) {
+                    throw new Error('Введите текст для отправки');
+                }
+
+                // Поиск ответа в словаре
+                const response = responses[input.toLowerCase()] || 'Ответ сгенерирован локально';
+                document.getElementById('response').innerText = response;
+            } catch (error) {
+                document.getElementById('error').innerText = 'Произошла ошибка: ' + error.message;
+            } finally {
+                document.getElementById('loader').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
